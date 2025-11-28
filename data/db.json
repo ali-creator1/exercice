@@ -1,0 +1,14 @@
+{
+  "produits": [
+    {
+      "id": "e3bb",
+      "nom": "souris",
+      "prix": 307
+    },
+    {
+      "id": "e37f",
+      "nom": "souris",
+      "prix": 300
+    }
+  ]
+}

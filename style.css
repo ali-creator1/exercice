@@ -1,0 +1,174 @@
+/* Core styles for the product management UI */
+:root{
+  --bg: #fffaf4;
+  --card: #fff;
+  --muted: #666;
+  --accent: #d32f2f;
+  --accent-dark: #b71c1c;
+  --border: #e6e6e6;
+  --radius: 10px;
+}
+
+body{
+  font-family: 'Georgia', 'Times New Roman', serif;
+  background: var(--bg);
+  color: #111;
+  padding: 24px;
+}
+
+.core-container{
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+h1{
+  font-size: 30px;
+  margin-bottom: 12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+form {
+  display:flex;
+  gap:10px;
+  margin-bottom:16px;
+}
+
+form input[type="text"],
+form input[type="number"]{
+  padding:8px 10px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  flex:1 1 200px;
+  font-size:14px;
+}
+
+/* Form submit button styling */
+form button{
+  background: linear-gradient(180deg, #ff6b6b 0%, var(--accent) 100%);
+  color:white;
+  border:none;
+  padding:9px 14px;
+  border-radius:8px;
+  cursor:pointer;
+  box-shadow: 0 6px 12px rgba(211,47,47,0.12), 0 1px 0 rgba(0,0,0,0.04) inset;
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+  font-weight:600;
+}
+
+form button:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(211,47,47,0.14);
+}
+
+form button:active{
+  transform: translateY(0);
+  opacity:0.95;
+}
+
+/* Inputs focus states */
+form input[type="text"],
+form input[type="number"]{
+  transition: box-shadow .12s ease, border-color .12s ease, transform .12s ease;
+}
+form input[type="text"]:focus,
+form input[type="number"]:focus{
+  outline: none;
+  border-color: #c94a4a;
+  box-shadow: 0 6px 18px rgba(201, 73, 73, 0.08);
+  transform: translateY(-1px);
+}
+
+/* Placeholder color */
+form input::placeholder{
+  color: #9b9b9b;
+}
+
+ul.product-list{
+  list-style:none;
+  padding:0;
+  margin:0 0 18px 0;
+}
+
+.product-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 14px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  margin-bottom:10px;
+}
+
+.product-info{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+.product-info strong{
+  font-size:16px;
+}
+
+.price{
+  color:var(--muted);
+}
+
+.delete-btn{
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding:6px 10px;
+  border-radius:6px;
+  cursor: pointer;
+  font-weight:600;
+  transition: background .12s ease, color .12s ease, transform .08s ease;
+}
+
+.edit-btn{
+  background: transparent;
+  color: #1976d2;
+  border: 1px solid #1976d2;
+  padding:6px 10px;
+  border-radius:6px;
+  margin-left:8px;
+  cursor:pointer;
+  font-weight:600;
+  transition: background .12s ease, color .12s ease, transform .08s ease;
+}
+
+/* Shared button styles for consistency */
+.delete-btn, .edit-btn, form button{
+  font-family: inherit;
+}
+
+.delete-btn:hover{ background: rgba(211,47,47,0.08); color: var(--accent-dark); }
+.edit-btn:hover{ background: rgba(25,118,210,0.06); color: #0f5ab3; }
+
+.totals{
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--border);
+}
+
+.totals p, .totals h3{
+  margin:6px 0;
+  font-family: Georgia, serif;
+}
+
+/* inputs in edit mode inside list */
+.product-item input[type="text"],
+.product-item input[type="number"]{
+  padding:6px 8px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  margin-right:8px;
+}
+
+@media (max-width:560px){
+  form{flex-direction:column}
+  form button{width:100%}
+  .product-item{flex-direction:column;align-items:flex-start}
+}
